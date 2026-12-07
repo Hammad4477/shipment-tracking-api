@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: shipment-tracking-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shipments}
+    username: ${DB_USER:app}
+    password: ${DB_PASSWORD:app}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+app:
+  jwt:
+    # Override JWT_SECRET in every real environment.
+    secret: ${JWT_SECRET:change-me-this-is-a-dev-only-secret-of-32+chars}
+    issuer: shipment-tracking-api
+    validity: ${JWT_VALIDITY:1h}
+  admin:
+    email: ${ADMIN_EMAIL:admin@shiptrack.local}
+    password: ${ADMIN_PASSWORD:Admin12345!}
+  slow-request-threshold-ms: 500
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
